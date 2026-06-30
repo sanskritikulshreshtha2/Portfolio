@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vëra – Wear What You Feel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--lavender:#8B6FA8;--soft-lav:#C4A8D8;--dark-lav:#4A3560;--charcoal:#2A2A2A;--off:#F7F5FB;--warm:#E8E4F0;--border:rgba(74,53,96,0.12);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--charcoal);overflow-x:hidden;}
+.page{display:none;} .page.active{display:block;}
+.container{max-width:1200px;margin:0 auto;padding:0 32px;}
+nav{background:var(--off);border-bottom:1px solid var(--warm);padding:0;position:sticky;top:0;z-index:200;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo-v{font-family:'DM Serif Display',serif;font-size:1.7rem;color:var(--dark-lav);letter-spacing:2px;cursor:pointer;}
+.logo-v span{color:var(--lavender);}
+.nav-links-v{display:flex;gap:26px;align-items:center;}
+.nav-links-v a{color:var(--charcoal);text-decoration:none;font-size:0.88rem;cursor:pointer;transition:color .2s;}
+.nav-links-v a:hover{color:var(--lavender);}
+.cart-btn-v{background:var(--dark-lav);color:#fff;border:none;border-radius:4px;padding:9px 20px;font-size:0.85rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .25s;}
+.cart-btn-v:hover{background:var(--lavender);}
+.cart-count-v{background:#fff;color:var(--dark-lav);border-radius:50%;width:18px;height:18px;font-size:0.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.hero{background:linear-gradient(135deg,var(--dark-lav) 0%,var(--lavender) 60%,var(--soft-lav) 100%);min-height:86vh;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;top:-120px;right:-120px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;width:100%;position:relative;z-index:2;}
+.hero-eyebrow{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:18px;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.6rem,6vw,5rem);color:#fff;line-height:1.0;margin-bottom:22px;}
+.hero h1 em{font-style:italic;color:rgba(255,255,255,0.7);}
+.hero-desc{color:rgba(255,255,255,0.7);font-size:0.98rem;font-weight:300;max-width:420px;line-height:1.9;margin-bottom:32px;}
+.btn-hero-v{background:#fff;color:var(--dark-lav);border:none;border-radius:4px;padding:15px 36px;font-weight:500;font-size:0.88rem;cursor:pointer;transition:all .3s;}
+.btn-hero-v:hover{background:var(--off);transform:translateY(-2px);}
+.btn-outline-v{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:15px 36px;font-size:0.88rem;cursor:pointer;transition:all .3s;}
+.btn-outline-v:hover{border-color:#fff;background:rgba(255,255,255,0.1);}
+.hero-img-wrap{display:flex;justify-content:center;}
+.hero-img-wrap img{width:100%;max-width:420px;height:460px;object-fit:cover;border-radius:240px 240px 12px 12px;box-shadow:0 30px 80px rgba(0,0,0,0.3);}
+.cat-section{padding:80px 0;}
+.sec-eyebrow{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--lavender);font-weight:600;margin-bottom:10px;}
+.sec-h{font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,4vw,2.6rem);color:var(--charcoal);margin-bottom:38px;}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.cat-card{border-radius:16px;overflow:hidden;cursor:pointer;position:relative;height:320px;transition:transform .3s;}
+.cat-card:hover{transform:translateY(-6px);}
+.cat-card img{width:100%;height:100%;object-fit:cover;}
+.cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(74,53,96,.7) 0%,transparent 60%);}
+.cat-label{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font-family:'DM Serif Display',serif;font-size:1.4rem;z-index:2;}
+.products-v{padding:80px 0;background:#fff;}
+.cloth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.cloth-card{background:var(--off);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer;}
+.cloth-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(139,111,168,.18);}
+.cloth-card-img{height:260px;overflow:hidden;}
+.cloth-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.cloth-card:hover .cloth-card-img img{transform:scale(1.06);}
+.cloth-card-body{padding:18px;}
+.cloth-cat{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--lavender);margin-bottom:5px;}
+.cloth-card-body h3{font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:8px;}
+.cloth-price{font-weight:600;font-size:1.02rem;color:var(--dark-lav);}
+.btn-cloth{background:var(--lavender);color:#fff;border:none;border-radius:6px;padding:9px 16px;font-weight:500;font-size:0.8rem;cursor:pointer;transition:all .25s;}
+.btn-cloth:hover{background:var(--dark-lav);}
+.values-section{padding:80px 0;background:var(--dark-lav);}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.val-card{text-align:center;padding:26px 18px;}
+.val-icon{font-size:2.2rem;margin-bottom:14px;}
+.val-card h3{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;margin-bottom:8px;}
+.val-card p{font-size:0.82rem;color:rgba(255,255,255,.6);line-height:1.7;}
+
+.list-hero{background:var(--dark-lav);padding:50px 0 40px;}
+.list-hero h1{font-family:'DM Serif Display',serif;font-size:2.4rem;color:#fff;}
+
+.product-detail{padding:60px 0;}
+.back-btn{background:none;border:none;color:var(--lavender);font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:36px;font-weight:500;transition:color .2s;}
+.back-btn:hover{color:var(--dark-lav);}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;}
+.main-img-wrap{border-radius:14px;overflow:hidden;background:var(--warm);}
+.main-img-wrap img{width:100%;aspect-ratio:0.85;object-fit:cover;display:block;}
+.thumb-strip{display:flex;gap:10px;margin-top:12px;}
+.thumb{width:74px;height:84px;border:2px solid transparent;border-radius:8px;cursor:pointer;overflow:hidden;transition:border-color .2s;}
+.thumb img{width:100%;height:100%;object-fit:cover;}
+.thumb.active,.thumb:hover{border-color:var(--lavender);}
+.p-cat-tag{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--lavender);font-weight:700;}
+.p-name{font-family:'DM Serif Display',serif;font-size:2.2rem;margin:8px 0;}
+.p-rating{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.p-price{font-size:1.7rem;font-weight:600;color:var(--dark-lav);margin-bottom:20px;}
+.p-desc{font-size:0.92rem;color:#666;line-height:1.85;margin-bottom:24px;border-top:1px solid var(--border);padding-top:18px;}
+.opt-label{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--dark-lav);margin-bottom:12px;}
+.size-row-v{display:flex;gap:8px;margin-bottom:24px;}
+.size-chip-v{width:46px;height:46px;border:1.5px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.82rem;cursor:pointer;transition:all .2s;}
+.size-chip-v:hover,.size-chip-v.active{background:var(--dark-lav);color:#fff;border-color:var(--dark-lav);}
+.qty-row{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.qty-btn{width:34px;height:34px;border:1.5px solid var(--border);border-radius:6px;background:none;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{background:var(--dark-lav);color:#fff;}
+.qty-num{font-weight:700;min-width:24px;text-align:center;}
+.btn-add-cart-v{width:100%;background:var(--dark-lav);color:#fff;border:none;border-radius:6px;padding:17px;font-weight:600;font-size:0.88rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-bottom:12px;transition:all .3s;}
+.btn-add-cart-v:hover{background:var(--lavender);}
+.guarantee-row{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap;}
+.guarantee-item{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:#888;}
+
+.cart-page{padding:60px 0;}
+.cart-page h1{font-family:'DM Serif Display',serif;font-size:2.2rem;margin-bottom:34px;}
+.cart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start;}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--border);}
+.cart-item-img{width:80px;height:90px;border-radius:8px;overflow:hidden;}
+.cart-item-img img{width:100%;height:100%;object-fit:cover;}
+.cart-item-name{font-family:'DM Serif Display',serif;font-size:1.02rem;margin-bottom:4px;}
+.cart-item-sub{font-size:0.78rem;color:#888;margin-bottom:8px;}
+.cart-qty{display:flex;align-items:center;gap:8px;}
+.cart-qty button{width:26px;height:26px;border:1px solid var(--border);border-radius:4px;background:#fff;cursor:pointer;font-size:0.85rem;}
+.cart-item-price{font-weight:600;color:var(--dark-lav);}
+.remove-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:1.1rem;}
+.remove-btn:hover{color:#e74c3c;}
+.cart-summary{background:#fff;border:1px solid var(--border);border-radius:12px;padding:26px;}
+.cart-summary h3{font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:20px;}
+.summary-row{display:flex;justify-content:space-between;font-size:0.88rem;color:#666;margin-bottom:10px;}
+.summary-row.total{font-size:1.05rem;font-weight:700;color:var(--dark-lav);border-top:1px solid var(--border);padding-top:12px;margin-top:8px;}
+.btn-checkout-v{width:100%;background:var(--dark-lav);color:#fff;border:none;border-radius:6px;padding:15px;font-weight:600;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:18px;}
+.btn-checkout-v:hover{background:var(--lavender);}
+.cart-empty{text-align:center;padding:70px 0;}
+.cart-empty h3{font-family:'DM Serif Display',serif;font-size:1.8rem;margin-bottom:14px;}
+.cart-empty p{color:#888;margin-bottom:26px;}
+
+.checkout-page{padding:60px 0;}
+.checkout-page h1{font-family:'DM Serif Display',serif;font-size:2rem;margin-bottom:30px;}
+.checkout-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start;}
+.form-section{margin-bottom:26px;background:#fff;border-radius:10px;padding:20px;border:1px solid var(--border);}
+.form-section h3{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:16px;color:var(--lavender);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--dark-lav);}
+.form-group input,.form-group select{border:1px solid var(--border);border-radius:6px;padding:11px 12px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;}
+.form-group input:focus{border-color:var(--lavender);}
+.btn-place-v{width:100%;background:var(--dark-lav);color:#fff;border:none;border-radius:6px;padding:17px;font-weight:700;font-size:0.88rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:16px;}
+.btn-place-v:hover{background:var(--lavender);}
+.order-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:24px;}
+.order-box h3{font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:18px;}
+.checkout-item{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.checkout-item-img{width:52px;height:60px;border-radius:6px;overflow:hidden;flex-shrink:0;}
+.checkout-item-img img{width:100%;height:100%;object-fit:cover;}
+.checkout-item-name{font-size:0.85rem;font-weight:600;}
+.checkout-item-sub{font-size:0.75rem;color:#888;}
+.checkout-item-price{margin-left:auto;font-weight:600;font-size:0.85rem;color:var(--dark-lav);}
+
+.confirm-page{padding:90px 0;text-align:center;}
+.confirm-icon{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--lavender),var(--dark-lav));display:flex;align-items:center;justify-content:center;margin:0 auto 26px;font-size:2.2rem;color:#fff;}
+.confirm-page h1{font-family:'DM Serif Display',serif;font-size:2.4rem;margin-bottom:14px;}
+.confirm-page p{color:#666;max-width:460px;margin:0 auto 14px;line-height:1.7;}
+.order-id{font-family:monospace;background:var(--warm);border-radius:6px;border:1px solid var(--border);padding:10px 22px;display:inline-block;margin-bottom:30px;}
+.confirm-details{background:#fff;border:1px solid var(--border);border-radius:10px;max-width:480px;margin:0 auto 36px;padding:24px;text-align:left;}
+.confirm-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:8px 0;border-bottom:1px solid var(--border);}
+.confirm-row:last-child{border-bottom:none;font-weight:700;color:var(--dark-lav);}
+
+footer{background:var(--charcoal);padding:50px 0 28px;color:rgba(255,255,255,.5);font-size:0.85rem;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:30px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:1.7rem;color:var(--soft-lav);margin-bottom:10px;}
+.footer-col h4{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.4;margin-bottom:14px;}
+.flink{color:rgba(255,255,255,.5);text-decoration:none;display:block;margin-bottom:8px;font-size:0.82rem;cursor:pointer;transition:color .2s;}
+.flink:hover{color:var(--soft-lav);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:0.75rem;opacity:.4;}
+
+.toast{position:fixed;bottom:30px;right:30px;background:var(--dark-lav);color:#fff;padding:14px 24px;border-radius:6px;font-size:0.88rem;font-weight:500;z-index:9999;opacity:0;transform:translateY(20px);transition:all .3s;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .hero-grid,.product-grid,.cart-layout,.checkout-layout,.footer-grid{grid-template-columns:1fr;}
+  .cat-grid{grid-template-columns:1fr;}
+  .cloth-grid{grid-template-columns:repeat(2,1fr);}
+  .values-grid{grid-template-columns:repeat(2,1fr);}
+  nav .nav-links-v{display:none;}
+}
+@media(max-width:600px){
+  .container{padding:0 18px;}
+  .nav-inner{padding:0 18px;}
+  .logo-v{font-size:1.4rem;}
+  .hero{min-height:auto; padding:50px 0 40px;}
+  .hero h1{font-size:2.2rem;}
+  .hero-desc{font-size:0.88rem;}
+  .hero-img-wrap img{max-width:240px; height:280px; margin:0 auto;}
+  .hero-grid div[style*="display:flex"]{flex-direction:column;}
+  .btn-hero-v,.btn-outline-v{padding:13px 24px; font-size:0.82rem; width:100%; text-align:center;}
+  .sec-h{font-size:1.6rem;}
+  .cloth-grid,.values-grid{grid-template-columns:1fr;}
+  .product-grid{gap:26px;}
+  .p-name{font-size:1.8rem;}
+  .size-row-v{flex-wrap:wrap;}
+  .cart-item{grid-template-columns:60px 1fr auto; gap:10px;}
+  .cart-item-img{width:60px; height:70px;}
+  .form-grid{grid-template-columns:1fr;}
+  .checkout-layout{gap:24px;}
+  .footer-grid{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo-v" onclick="showPage('home')">V<span>ë</span>ra</div>
+    <div class="nav-links-v">
+      <a onclick="showPage('shop')">Shop</a>
+      <a onclick="showPage('about')">About</a>
+    </div>
+    <button class="cart-btn-v" onclick="showPage('cart')">🛍 Bag <span class="cart-count-v" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">New Season — SS 2026</div>
+        <h1>Wear What<br>You <em>Feel.</em></h1>
+        <p class="hero-desc">Vëra is clothing built around mood, not occasion. Soft fabrics, thoughtful cuts, and colours that move with you — from morning to midnight.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <button class="btn-hero-v" onclick="showPage('shop')">Shop Now</button>
+          <button class="btn-outline-v" onclick="showPage('about')">Lookbook</button>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=420&h=460&fit=crop" alt="Vera dress model">
+      </div>
+    </div>
+  </section>
+  <section class="cat-section">
+    <div class="container">
+      <div class="sec-eyebrow">Browse by</div>
+      <div class="sec-h">What are you looking for?</div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="filterShop('Tops')"><img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=400&h=400&fit=crop" alt="Tops"><div class="cat-label">Tops & Blouses</div></div>
+        <div class="cat-card" onclick="filterShop('Dresses')"><img src="https://images.unsplash.com/photo-1496217590455-aa63a8350eea?w=400&h=400&fit=crop" alt="Dresses"><div class="cat-label">Dresses</div></div>
+        <div class="cat-card" onclick="filterShop('Outerwear')"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=400&fit=crop" alt="Outerwear"><div class="cat-label">Outerwear</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="products-v">
+    <div class="container">
+      <div class="sec-eyebrow">New In</div>
+      <div class="sec-h">Fresh Arrivals</div>
+      <div class="cloth-grid" id="homeGrid"></div>
+    </div>
+  </section>
+  <section class="values-section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:46px;"><div class="sec-h" style="color:#fff;">What Vëra stands for</div></div>
+      <div class="values-grid">
+        <div class="val-card"><div class="val-icon">🌱</div><h3>Sustainably Made</h3><p>Organic cotton, recycled fibres, low-waste production runs — always.</p></div>
+        <div class="val-card"><div class="val-icon">💜</div><h3>Inclusive Sizing</h3><p>XS to 3XL in every style. Good design should fit everyone.</p></div>
+        <div class="val-card"><div class="val-icon">✂️</div><h3>Thoughtful Cuts</h3><p>Patterns made to flatter movement — not just look good on a hanger.</p></div>
+        <div class="val-card"><div class="val-icon">🔄</div><h3>Easy Returns</h3><p>Free 30-day returns. Love what you wear, or get your money back.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-shop">
+  <div class="list-hero"><div class="container"><div class="sec-eyebrow">All Products</div><h1>Shop the Collection</h1></div></div>
+  <section class="products-v"><div class="container"><div class="cloth-grid" id="shopGrid"></div></div></section>
+</div>
+
+<div class="page" id="page-product">
+  <section class="product-detail">
+    <div class="container">
+      <button class="back-btn" onclick="showPage('shop')">← Back to Shop</button>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-cart">
+  <section class="cart-page"><div class="container"><h1>Your Bag</h1><div id="cartContent"></div></div></section>
+</div>
+
+<div class="page" id="page-checkout">
+  <section class="checkout-page">
+    <div class="container">
+      <h1>Checkout</h1>
+      <div class="checkout-layout">
+        <div>
+          <div class="form-section">
+            <h3>Contact</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Sanskriti"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Kulshreshtha"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <h3>Shipping</h3>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1"><label>Address</label><input type="text" placeholder="Flat / Street"></div>
+              <div class="form-group"><label>City</label><input type="text" placeholder="Gurgaon"></div>
+              <div class="form-group"><label>PIN</label><input type="text" placeholder="122001"></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <h3>Payment</h3>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+              <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="•••" maxlength="3"></div>
+            </div>
+          </div>
+          <button class="btn-place-v" onclick="placeOrder()">Place Order →</button>
+        </div>
+        <div class="order-box">
+          <h3>Order Summary</h3>
+          <div id="checkoutItems"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₹0</span></div>
+          <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+          <div class="summary-row total"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-confirm">
+  <section class="confirm-page">
+    <div class="container">
+      <div class="confirm-icon">✓</div>
+      <h1>Order Confirmed!</h1>
+      <p>Thank you for shopping with Vëra. Your pieces are being packed with care.</p>
+      <div class="order-id" id="orderId">Order #VRA-00000</div>
+      <div class="confirm-details">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:14px;">Order Summary</h3>
+        <div id="confirmItems"></div>
+        <div class="confirm-row"><span>Estimated Delivery</span><span>4–6 Business Days</span></div>
+        <div class="confirm-row"><span>Total Paid</span><span id="confirmTotal">₹0</span></div>
+      </div>
+      <button class="btn-hero-v" style="display:inline-block;" onclick="showPage('home');cart=[];updateCartCount();">Continue Shopping</button>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-about">
+  <div style="background:var(--dark-lav);padding:60px 0;">
+    <div class="container"><div class="sec-eyebrow" style="color:rgba(255,255,255,0.6);">Our Story</div><h1 style="font-family:'DM Serif Display',serif;font-size:2.6rem;color:#fff;">Wear what you feel</h1></div>
+  </div>
+  <div style="padding:70px 0;">
+    <div class="container" style="max-width:760px;">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=760&h=340&fit=crop" alt="Vera atelier" style="width:100%;height:300px;object-fit:cover;border-radius:14px;margin-bottom:36px;">
+      <p style="font-size:1rem;line-height:1.9;color:#555;margin-bottom:24px;">Vëra began with a question: why does most clothing make you choose between comfort and style? We design pieces meant to move with your day — soft enough for a Sunday morning, sharp enough for an evening out.</p>
+      <p style="font-size:1rem;line-height:1.9;color:#555;margin-bottom:36px;">Every collection is made in small batches using organic and recycled fabrics, with inclusive sizing from XS to 3XL. We believe good design should never exclude.</p>
+      <button class="btn-hero-v" style="background:var(--dark-lav);color:#fff;" onclick="showPage('shop')">Shop New In</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">Vëra</div><p style="opacity:.5;font-size:0.83rem;">Wear what you feel. Made with care.</p></div>
+      <div><h4>Shop</h4><span class="flink" onclick="showPage('shop')">New In</span><span class="flink" onclick="showPage('cart')">Bag</span></div>
+      <div><h4>Help</h4><span class="flink">Sizing Guide</span><span class="flink">Returns</span><span class="flink" onclick="showPage('about')">About</span></div>
+    </div>
+    <div class="footer-bottom">© 2026 Vëra. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const items = [
+  {id:0,name:"Lavender Wrap Dress",cat:"Dresses",price:1899,desc:"Flowy jersey wrap dress with adjustable waist tie. Soft drape, easy to move in, perfect from day to night.",img:"https://images.unsplash.com/photo-1496217590455-aa63a8350eea?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1496217590455-aa63a8350eea?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=600&h=700&fit=crop"],sizes:["XS","S","M","L"]},
+  {id:1,name:"Soft Plum Linen Top",cat:"Tops",price:1299,desc:"Relaxed linen blend top with dropped shoulders. Breathable and effortless for everyday wear.",img:"https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=600&h=700&fit=crop"],sizes:["XS","S","M","L","XL"]},
+  {id:2,name:"Mauve Trench Coat",cat:"Outerwear",price:3499,desc:"Belted trench in a dusty mauve shade. Effortlessly timeless, perfect for transitional weather.",img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&h=700&fit=crop"],sizes:["S","M","L","XL"]},
+  {id:3,name:"Wide-leg Plum Trousers",cat:"Bottoms",price:1699,desc:"High-waisted wide-leg trousers in a rich plum shade. Tailored fit through the waist, flowy through the leg.",img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&h=700&fit=crop"],sizes:["XS","S","M","L"]},
+  {id:4,name:"Blush Silk Blouse",cat:"Tops",price:1799,desc:"Lightweight silk-blend blouse with a soft blush finish. Pairs beautifully with tailored bottoms.",img:"https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&h=700&fit=crop"],sizes:["XS","S","M","L"]},
+  {id:5,name:"Midnight Slip Dress",cat:"Dresses",price:2199,desc:"Bias-cut satin slip dress in deep midnight purple. Minimal, elegant, endlessly versatile.",img:"https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1572804013427-4d7ca7268217?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1496217590455-aa63a8350eea?w=600&h=700&fit=crop"],sizes:["XS","S","M","L"]},
+  {id:6,name:"Cropped Wool Jacket",cat:"Outerwear",price:2899,desc:"Structured cropped jacket in soft wool blend. A modern layering piece for cooler days.",img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&h=700&fit=crop"],sizes:["S","M","L","XL"]},
+  {id:7,name:"Lilac Pleated Skirt",cat:"Bottoms",price:1499,desc:"Midi-length pleated skirt in soft lilac. Moves beautifully, pairs with everything.",img:"https://images.unsplash.com/photo-1583496661160-fb5886a13d77?w=600&h=700&fit=crop",imgs:["https://images.unsplash.com/photo-1583496661160-fb5886a13d77?w=600&h=700&fit=crop","https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=700&fit=crop"],sizes:["XS","S","M","L"]}
+];
+let cart = [], currentProduct = null;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='home') renderHomeGrid();
+  if(name==='shop') renderShopGrid();
+  if(name==='cart') renderCart();
+  if(name==='checkout') renderCheckout();
+}
+function filterShop(cat){ showPage('shop'); setTimeout(()=>renderShopGrid(cat),50); }
+function openProduct(id){ currentProduct = items[id]; renderProduct(currentProduct); showPage('product'); }
+
+function clothCardHtml(it){
+  return `<div class="cloth-card" onclick="openProduct(${it.id})">
+    <div class="cloth-card-img"><img src="${it.img}" alt="${it.name}"></div>
+    <div class="cloth-card-body">
+      <div class="cloth-cat">${it.cat}</div><h3>${it.name}</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+        <span class="cloth-price">₹${it.price.toLocaleString('en-IN')}</span>
+        <button class="btn-cloth">View</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderHomeGrid(){ document.getElementById('homeGrid').innerHTML = items.slice(0,4).map(clothCardHtml).join(''); }
+function renderShopGrid(filterCat){
+  const list = filterCat ? items.filter(i=>i.cat===filterCat) : items;
+  document.getElementById('shopGrid').innerHTML = list.map(clothCardHtml).join('');
+}
+
+function renderProduct(it){
+  const thumbs = it.imgs.map((img,i)=>`<div class="thumb ${i===0?'active':''}" onclick="changeImg(${i})"><img src="${img}" alt="${it.name}"></div>`).join('');
+  const sizes = it.sizes.map((sz,i)=>`<div class="size-chip-v ${i===1?'active':''}" onclick="selSize(this)">${sz}</div>`).join('');
+  document.getElementById('productGrid').innerHTML = `
+    <div>
+      <div class="main-img-wrap"><img src="${it.imgs[0]}" alt="${it.name}" id="mainImgEl"></div>
+      <div class="thumb-strip">${thumbs}</div>
+    </div>
+    <div>
+      <div class="p-cat-tag">${it.cat}</div>
+      <h1 class="p-name">${it.name}</h1>
+      <div class="p-rating"><span style="color:var(--lavender);">★★★★★</span><span style="font-size:0.82rem;color:#888;">(76 reviews)</span></div>
+      <div class="p-price">₹${it.price.toLocaleString('en-IN')}</div>
+      <p class="p-desc">${it.desc}</p>
+      <div class="opt-label">Size</div>
+      <div class="size-row-v">${sizes}</div>
+      <div class="qty-row">
+        <div class="opt-label" style="margin-bottom:0;">Qty</div>
+        <button class="qty-btn" onclick="changeQty(-1)">−</button><span class="qty-num" id="qtyNum">1</span><button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-add-cart-v" onclick="addToCart()">Add to Bag</button>
+      <div class="guarantee-row">
+        <div class="guarantee-item">✓ Free Shipping over ₹2,999</div>
+        <div class="guarantee-item">✓ 30-Day Returns</div>
+      </div>
+    </div>`;
+  window._prodQty=1;
+}
+window.changeImg=function(i){ document.getElementById('mainImgEl').src=currentProduct.imgs[i]; document.querySelectorAll('.thumb').forEach((t,idx)=>t.classList.toggle('active',idx===i)); };
+window.selSize=function(el){ document.querySelectorAll('.size-chip-v').forEach(s=>s.classList.remove('active')); el.classList.add('active'); };
+window.changeQty=function(d){ window._prodQty=Math.max(1,(window._prodQty||1)+d); document.getElementById('qtyNum').textContent=window._prodQty; };
+window.addToCart=function(){
+  const qty=window._prodQty||1;
+  const ex=cart.find(i=>i.id===currentProduct.id);
+  if(ex){ex.qty+=qty;} else {cart.push({...currentProduct,qty});}
+  updateCartCount(); showToast(`${currentProduct.name} added to bag!`);
+};
+function updateCartCount(){ document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0); }
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(cart.length===0){ el.innerHTML=`<div class="cart-empty"><h3>Your bag is empty</h3><p>Discover pieces that match your mood.</p><button class="btn-hero-v" style="display:inline-block;background:var(--dark-lav);color:#fff;" onclick="showPage('shop')">Shop Now</button></div>`; return; }
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  el.innerHTML=`<div class="cart-layout">
+    <div>${cart.map((item,idx)=>`
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+        <div><div class="cart-item-name">${item.name}</div><div class="cart-item-sub">${item.cat}</div>
+        <div class="cart-qty"><button onclick="cartQty(${idx},-1)">−</button><span>${item.qty}</span><button onclick="cartQty(${idx},1)">+</button></div></div>
+        <div style="text-align:right;"><div class="cart-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+        <button class="remove-btn" onclick="removeFromCart(${idx})">✕</button></div>
+      </div>`).join('')}</div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+      <div class="summary-row total"><span>Total</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+      <button class="btn-checkout-v" onclick="showPage('checkout')">Checkout →</button>
+    </div></div>`;
+}
+window.cartQty=function(idx,d){ cart[idx].qty=Math.max(1,cart[idx].qty+d); updateCartCount(); renderCart(); };
+window.removeFromCart=function(idx){ cart.splice(idx,1); updateCartCount(); renderCart(); };
+function renderCheckout(){
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  document.getElementById('checkoutItems').innerHTML=cart.map(item=>`
+    <div class="checkout-item"><div class="checkout-item-img"><img src="${item.img}" alt="${item.name}"></div>
+    <div><div class="checkout-item-name">${item.name}</div><div class="checkout-item-sub">Qty: ${item.qty}</div></div>
+    <div class="checkout-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div></div>`).join('');
+  document.getElementById('checkoutSubtotal').textContent='₹'+subtotal.toLocaleString('en-IN');
+  document.getElementById('checkoutTotal').textContent='₹'+subtotal.toLocaleString('en-IN');
+}
+window.placeOrder=function(){
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const orderId='VRA-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('orderId').textContent='Order #'+orderId;
+  document.getElementById('confirmTotal').textContent='₹'+subtotal.toLocaleString('en-IN');
+  document.getElementById('confirmItems').innerHTML=cart.map(item=>`<div class="confirm-row"><span>${item.name} × ${item.qty}</span><span>₹${(item.price*item.qty).toLocaleString('en-IN')}</span></div>`).join('');
+  showPage('confirm');
+};
+window.formatCard=function(el){ let v=el.value.replace(/\D/g,'').substring(0,16); el.value=v.replace(/(.{4})/g,'$1 ').trim(); };
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+renderHomeGrid();
+</script>
+</body>
+</html>

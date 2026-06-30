@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Topping Tales – Pizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C0392B;--dark-red:#922B21;--light:#fff;--bg:#FFF5F5;--border:rgba(192,57,43,0.15);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:#222;overflow-x:hidden;}
+.page{display:none;} .page.active{display:block;}
+.container{max-width:1200px;margin:0 auto;padding:0 32px;}
+nav{background:var(--red);padding:0;position:sticky;top:0;z-index:200;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.navbar-brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;letter-spacing:1px;cursor:pointer;}
+.nav-links{display:flex;gap:26px;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;cursor:pointer;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.cart-btn{background:#fff;color:var(--red);border:none;border-radius:999px;padding:9px 20px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .25s;}
+.cart-btn:hover{background:#222;color:#fff;}
+.cart-count{background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.hero{background:linear-gradient(135deg,var(--red) 0%,var(--dark-red) 100%);padding:80px 0 70px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;right:-80px;top:-80px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:6px 18px;color:#fff;font-size:0.82rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4rem);color:#fff;line-height:1.1;margin-bottom:18px;}
+.hero p{color:rgba(255,255,255,0.85);font-size:1.05rem;max-width:460px;margin-bottom:30px;}
+.btn-order{background:#fff;color:var(--red);border-radius:999px;font-weight:600;padding:14px 32px;border:none;cursor:pointer;font-size:0.95rem;transition:all .25s;}
+.btn-order:hover{background:#222;color:#fff;}
+.btn-outline-light{background:transparent;border:1px solid rgba(255,255,255,0.5);color:#fff;border-radius:999px;padding:14px 32px;cursor:pointer;font-size:0.95rem;transition:all .25s;}
+.btn-outline-light:hover{background:rgba(255,255,255,0.15);}
+.hero-img-wrap img{width:100%;border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,0.4);animation:float 4s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.section-title{font-family:'Playfair Display',serif;font-size:2.2rem;color:#222;margin-bottom:8px;}
+.accent-line{width:60px;height:3px;background:var(--red);border-radius:2px;margin:10px 0 30px;}
+.cat-row{text-align:center;margin-bottom:10px;}
+.cat-chip{display:inline-block;padding:8px 22px;border-radius:999px;border:2px solid var(--red);color:var(--red);font-weight:500;font-size:0.88rem;cursor:pointer;transition:all .2s;margin:4px;}
+.cat-chip.active,.cat-chip:hover{background:var(--red);color:#fff;}
+.menu-section{padding:70px 0;background:var(--bg);}
+.pizza-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.pizza-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.07);transition:transform .3s,box-shadow .3s;cursor:pointer;}
+.pizza-card:hover{transform:translateY(-8px);box-shadow:0 14px 40px rgba(192,57,43,0.18);}
+.pizza-card-img{height:180px;overflow:hidden;position:relative;}
+.pizza-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.pizza-card:hover .pizza-card-img img{transform:scale(1.06);}
+.pizza-badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;z-index:2;}
+.pizza-card-body{padding:18px;}
+.pizza-card-body h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px;}
+.pizza-card-body p{font-size:0.82rem;color:#777;margin-bottom:12px;}
+.pizza-price{font-weight:700;font-size:1.05rem;color:var(--red);}
+.btn-add{background:var(--red);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:0.82rem;font-weight:600;cursor:pointer;transition:background .2s;}
+.btn-add:hover{background:var(--dark-red);}
+.why-section{padding:70px 0;background:#fff;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.why-box{background:var(--bg);border-radius:14px;padding:28px 22px;text-align:center;border:1px solid var(--border);transition:transform .3s;}
+.why-box:hover{transform:translateY(-5px);}
+.why-icon{font-size:2.2rem;margin-bottom:14px;}
+.why-box h3{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:8px;}
+.why-box p{font-size:0.83rem;color:#888;}
+.shop-hero{background:var(--red);padding:50px 0 40px;}
+.shop-hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:2.4rem;}
+.product-detail{padding:60px 0;}
+.back-btn{background:none;border:none;color:var(--dark-red);font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:36px;font-weight:600;transition:color .2s;}
+.back-btn:hover{color:var(--red);}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;}
+.main-img-wrap{border-radius:16px;overflow:hidden;}
+.main-img-wrap img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+.thumb-strip{display:flex;gap:10px;margin-top:12px;}
+.thumb{width:74px;height:74px;border:2px solid transparent;border-radius:10px;cursor:pointer;overflow:hidden;transition:border-color .2s;}
+.thumb img{width:100%;height:100%;object-fit:cover;}
+.thumb.active,.thumb:hover{border-color:var(--red);}
+.p-cat-tag{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;}
+.p-name{font-family:'Playfair Display',serif;font-size:2.2rem;margin:8px 0;}
+.p-rating{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.p-price{font-size:1.7rem;font-weight:700;color:var(--red);margin-bottom:20px;}
+.p-desc{font-size:0.92rem;color:#666;line-height:1.85;margin-bottom:24px;border-top:1px solid var(--border);padding-top:18px;}
+.opt-label{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#333;margin-bottom:12px;}
+.size-row{display:flex;gap:10px;margin-bottom:24px;}
+.size-chip{padding:10px 18px;border:1.5px solid var(--border);border-radius:8px;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all .2s;}
+.size-chip:hover,.size-chip.active{background:var(--red);color:#fff;border-color:var(--red);}
+.qty-row{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.qty-btn{width:34px;height:34px;border:1.5px solid var(--border);border-radius:8px;background:none;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{background:var(--red);color:#fff;}
+.qty-num{font-weight:700;min-width:24px;text-align:center;}
+.btn-add-cart{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;padding:17px;font-weight:700;font-size:0.92rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-bottom:12px;transition:all .3s;}
+.btn-add-cart:hover{background:var(--dark-red);}
+.guarantee-row{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap;}
+.guarantee-item{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:#888;}
+.cart-page{padding:60px 0;}
+.cart-page h1{font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:34px;}
+.cart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start;}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--border);}
+.cart-item-img{width:80px;height:80px;border-radius:10px;overflow:hidden;}
+.cart-item-img img{width:100%;height:100%;object-fit:cover;}
+.cart-item-name{font-family:'Playfair Display',serif;font-size:1.02rem;margin-bottom:4px;}
+.cart-item-sub{font-size:0.78rem;color:#888;margin-bottom:8px;}
+.cart-qty{display:flex;align-items:center;gap:8px;}
+.cart-qty button{width:26px;height:26px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;font-size:0.85rem;}
+.cart-item-price{font-weight:700;color:var(--red);}
+.remove-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:1.1rem;}
+.remove-btn:hover{color:#e74c3c;}
+.cart-summary{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;}
+.cart-summary h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:20px;}
+.summary-row{display:flex;justify-content:space-between;font-size:0.88rem;color:#666;margin-bottom:10px;}
+.summary-row.total{font-size:1.05rem;font-weight:800;color:var(--red);border-top:1px solid var(--border);padding-top:12px;margin-top:8px;}
+.btn-checkout{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;padding:15px;font-weight:700;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:18px;}
+.btn-checkout:hover{background:var(--dark-red);}
+.cart-empty{text-align:center;padding:70px 0;}
+.cart-empty h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:14px;}
+.cart-empty p{color:#888;margin-bottom:26px;}
+.checkout-page{padding:60px 0;}
+.checkout-page h1{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:30px;}
+.checkout-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start;}
+.form-section{margin-bottom:26px;background:#fff;border-radius:12px;padding:20px;border:1px solid var(--border);}
+.form-section h3{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:16px;color:var(--red);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#333;}
+.form-group input,.form-group select{border:1px solid var(--border);border-radius:8px;padding:11px 12px;font-family:'Poppins',sans-serif;font-size:0.88rem;outline:none;}
+.form-group input:focus{border-color:var(--red);}
+.btn-place{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;padding:18px;font-weight:800;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:16px;}
+.btn-place:hover{background:var(--dark-red);}
+.order-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;}
+.order-box h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:18px;}
+.checkout-item{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.checkout-item-img{width:54px;height:54px;border-radius:8px;flex-shrink:0;overflow:hidden;}
+.checkout-item-img img{width:100%;height:100%;object-fit:cover;}
+.checkout-item-name{font-size:0.85rem;font-weight:700;}
+.checkout-item-sub{font-size:0.75rem;color:#888;}
+.checkout-item-price{margin-left:auto;font-weight:700;font-size:0.85rem;color:var(--red);}
+.confirm-page{padding:90px 0;text-align:center;}
+.confirm-icon{width:78px;height:78px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 26px;font-size:2.2rem;color:#fff;}
+.confirm-page h1{font-family:'Playfair Display',serif;font-size:2.4rem;margin-bottom:14px;}
+.confirm-page p{color:#666;max-width:460px;margin:0 auto 14px;line-height:1.7;}
+.order-id{font-family:monospace;background:var(--bg);border-radius:8px;border:1px solid var(--border);padding:10px 22px;display:inline-block;margin-bottom:30px;}
+.confirm-details{background:#fff;border:1px solid var(--border);border-radius:14px;max-width:480px;margin:0 auto 36px;padding:24px;text-align:left;}
+.confirm-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:8px 0;border-bottom:1px solid var(--border);}
+.confirm-row:last-child{border-bottom:none;font-weight:800;color:var(--red);}
+.testi-section{background:linear-gradient(135deg,var(--red),var(--dark-red));padding:70px 0;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.testi-card{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:28px;color:#fff;}
+.testi-card p{font-size:0.92rem;opacity:.9;margin-bottom:14px;font-style:italic;}
+.testi-card .name{font-weight:600;font-size:0.85rem;opacity:.75;}
+.stars{color:#FFD700;font-size:0.9rem;margin-bottom:10px;}
+footer{background:#1a0a0a;color:rgba(255,255,255,.6);padding:50px 0 28px;text-align:center;font-size:0.88rem;}
+footer .brand{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;margin-bottom:10px;}
+.toast{position:fixed;bottom:30px;right:30px;background:#fff;color:var(--red);padding:14px 24px;border-radius:10px;font-size:0.88rem;font-weight:600;z-index:9999;opacity:0;transform:translateY(20px);transition:all .3s;border-left:3px solid var(--red);box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+.toast.show{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  .hero-grid,.product-grid,.cart-layout,.checkout-layout{grid-template-columns:1fr;}
+  .pizza-grid,.why-grid,.testi-grid{grid-template-columns:repeat(2,1fr);}
+  nav .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .container{padding:0 18px;}
+  .nav-inner{padding:0 18px;}
+  .navbar-brand{font-size:1.2rem;}
+  .hero{padding:50px 0 40px;}
+  .hero h1{font-size:1.9rem;}
+  .hero p{font-size:0.92rem;}
+  .hero-img-wrap img{max-width:240px; margin:0 auto; display:block;}
+  .btn-order,.btn-outline-light{padding:12px 22px; font-size:0.88rem; width:100%; text-align:center;}
+  .hero div[style*="display:flex"]{flex-direction:column;}
+  .pizza-grid,.why-grid,.testi-grid{grid-template-columns:1fr;}
+  .section-title{font-size:1.6rem;}
+  .product-grid{gap:28px;}
+  .p-name{font-size:1.7rem;}
+  .size-row{flex-wrap:wrap;}
+  .cart-item{grid-template-columns:64px 1fr auto; gap:10px;}
+  .cart-item-img{width:64px; height:64px;}
+  .form-grid{grid-template-columns:1fr;}
+  .checkout-layout{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="navbar-brand" onclick="showPage('home')">🍕 Topping Tales</div>
+    <div class="nav-links">
+      <a onclick="showPage('shop')">Menu</a>
+      <a onclick="showPage('about')">About</a>
+    </div>
+    <button class="cart-btn" onclick="showPage('cart')">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div style="position:relative;z-index:2;">
+        <div class="hero-badge">🔥 Fresh from the oven</div>
+        <h1>Every Slice Tells a Story</h1>
+        <p>Handcrafted pizzas made with fresh ingredients, wood-fired ovens, and a whole lot of love. Your next favourite pizza is just one click away.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <button class="btn-order" onclick="showPage('shop')">Explore Menu</button>
+          <button class="btn-outline-light" onclick="showPage('about')">Our Story</button>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&h=500&fit=crop" alt="Pizza hero">
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" style="padding-top:60px;">
+    <div class="container">
+      <div class="section-title">What are you craving?</div>
+      <div class="accent-line"></div>
+      <div class="cat-row">
+        <span class="cat-chip active">All</span>
+        <span class="cat-chip">Vegetarian</span>
+        <span class="cat-chip">Non-Veg</span>
+        <span class="cat-chip">Specials</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="container">
+      <div class="section-title">Our Menu</div>
+      <div class="accent-line"></div>
+      <div class="pizza-grid" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div class="section-title">Why Topping Tales?</div>
+        <div class="accent-line" style="margin:10px auto 30px;"></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-box"><div class="why-icon">🔥</div><h3>Wood-Fired Oven</h3><p>Authentic 850°F wood-fired baking for that perfect charred crust every time.</p></div>
+        <div class="why-box"><div class="why-icon">🌿</div><h3>Fresh Ingredients</h3><p>Sourced daily from local farms. No preservatives. No compromise.</p></div>
+        <div class="why-box"><div class="why-icon">🚀</div><h3>30-Min Delivery</h3><p>Hot and fresh at your door. Every order tracked in real-time.</p></div>
+        <div class="why-box"><div class="why-icon">❤️</div><h3>Made with Love</h3><p>Every pizza hand-stretched by our trained pizza artisans.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testi-section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:40px;"><div class="section-title" style="color:#fff;">What people say</div></div>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="stars">★★★★★</div><p>"Honestly the best pizza I've had in the city. The crust is perfectly charred and the toppings are so fresh!"</p><div class="name">— Priya M., Delhi</div></div>
+        <div class="testi-card"><div class="stars">★★★★★</div><p>"Ordered the BBQ Chicken pizza — it was unbelievable. Delivery was on time and packaging was eco-friendly!"</p><div class="name">— Arjun S., Gurgaon</div></div>
+        <div class="testi-card"><div class="stars">★★★★☆</div><p>"The Paneer Tikka pizza is a game changer. Perfect blend of Indian flavours in a pizza."</p><div class="name">— Neha R., Noida</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-shop">
+  <div class="shop-hero"><div class="container"><h1>Our Full Menu</h1></div></div>
+  <section class="menu-section"><div class="container"><div class="pizza-grid" id="shopGrid"></div></div></section>
+</div>
+
+<div class="page" id="page-product">
+  <section class="product-detail">
+    <div class="container">
+      <button class="back-btn" onclick="showPage('shop')">← Back to Menu</button>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-cart">
+  <section class="cart-page"><div class="container"><h1>Your Cart</h1><div id="cartContent"></div></div></section>
+</div>
+
+<div class="page" id="page-checkout">
+  <section class="checkout-page">
+    <div class="container">
+      <h1>Checkout</h1>
+      <div class="checkout-layout">
+        <div>
+          <div class="form-section">
+            <h3>Delivery Details</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Sanskriti"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Kulshreshtha"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Address</label><input type="text" placeholder="Flat / Street / Landmark"></div>
+              <div class="form-group"><label>City</label><input type="text" placeholder="Gurgaon"></div>
+              <div class="form-group"><label>PIN Code</label><input type="text" placeholder="122001"></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <h3>Payment</h3>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+              <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="•••" maxlength="3"></div>
+            </div>
+          </div>
+          <button class="btn-place" onclick="placeOrder()">Place Order →</button>
+        </div>
+        <div class="order-box">
+          <h3>Order Summary</h3>
+          <div id="checkoutItems"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₹0</span></div>
+          <div class="summary-row"><span>Delivery</span><span>Free</span></div>
+          <div class="summary-row total"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-confirm">
+  <section class="confirm-page">
+    <div class="container">
+      <div class="confirm-icon">✓</div>
+      <h1>Order Confirmed!</h1>
+      <p>Your pizza is being prepared fresh and will be out for delivery shortly.</p>
+      <div class="order-id" id="orderId">Order #TT-00000</div>
+      <div class="confirm-details">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:14px;">Order Summary</h3>
+        <div id="confirmItems"></div>
+        <div class="confirm-row"><span>Estimated Delivery</span><span>30–40 Minutes</span></div>
+        <div class="confirm-row"><span>Total Paid</span><span id="confirmTotal">₹0</span></div>
+      </div>
+      <button class="btn-order" style="display:inline-block;" onclick="showPage('home');cart=[];updateCartCount();">Order Again</button>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-about">
+  <div style="background:var(--red);padding:60px 0;">
+    <div class="container"><h1 style="font-family:'Playfair Display',serif;color:#fff;font-size:2.6rem;">Our Story</h1></div>
+  </div>
+  <div style="padding:70px 0;">
+    <div class="container" style="max-width:760px;">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=760&h=340&fit=crop" alt="Pizzeria kitchen" style="width:100%;height:300px;object-fit:cover;border-radius:14px;margin-bottom:36px;">
+      <p style="font-size:1rem;line-height:1.9;color:#555;margin-bottom:24px;">Topping Tales started as a tiny wood-fired oven in a Gurgaon backyard. What began as weekend pizza nights for friends grew into a full kitchen — because people kept asking when the next batch was coming.</p>
+      <p style="font-size:1rem;line-height:1.9;color:#555;margin-bottom:36px;">We still bake every pizza the same way: fresh dough proofed for 24 hours, sauce made daily, and toppings sourced from local farms. No shortcuts, no compromise — just honest pizza.</p>
+      <button class="btn-order" style="background:var(--red);color:#fff;" onclick="showPage('shop')">Order Now</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="brand mb-2">🍕 Topping Tales</div>
+    <p>Handcrafted pizzas • Fresh daily • Made with ❤️</p>
+    <p style="margin-top:10px;font-size:0.78rem;opacity:.6;">© 2026 Topping Tales. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const pizzas = [
+  {id:0,name:"Margherita Classic",cat:"Vegetarian",price:249,desc:"Fresh tomato sauce, mozzarella, basil leaves, drizzle of olive oil. A timeless classic done right.",img:"https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=600&fit=crop"],sizes:["Small","Medium","Large"],badge:""},
+  {id:1,name:"Double Cheese Burst",cat:"Vegetarian",price:349,desc:"Cheese-stuffed crust, three-cheese blend, jalapeños. For the ultimate cheese lover.",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600&h=600&fit=crop"],sizes:["Small","Medium","Large"],badge:"Bestseller"},
+  {id:2,name:"Spicy Pepperoni",cat:"Non-Veg",price:399,desc:"Spicy pepperoni slices, red sauce, mozzarella, chilli flakes. Bold flavor in every bite.",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=600&fit=crop"],sizes:["Small","Medium","Large"],badge:""},
+  {id:3,name:"Garden Fresh",cat:"Vegetarian",price:299,desc:"Bell peppers, mushrooms, olives, onions, fresh herbs. A garden of flavor on a crust.",img:"https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600&h=600&fit=crop"],sizes:["Small","Medium","Large"],badge:""},
+  {id:4,name:"BBQ Chicken",cat:"Non-Veg",price:429,desc:"Grilled chicken, BBQ sauce, caramelised onions, mozzarella. Smoky, sweet, savory.",img:"https://images.unsplash.com/photo-1593504049359-74330189a345?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1593504049359-74330189a345?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=600&fit=crop"],sizes:["Small","Medium","Large"],badge:"New"},
+  {id:5,name:"Paneer Tikka",cat:"Vegetarian",price:379,desc:"Marinated paneer, capsicum, tandoori sauce, mozzarella. An Indian twist on Italian classic.",img:"https://images.unsplash.com/photo-1601924582970-9238bcb495d9?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1601924582970-9238bcb495d9?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&h=600&fit=crop"],sizes:["Small","Medium","Large"],badge:""},
+  {id:6,name:"Seafood Delight",cat:"Non-Veg",price:499,desc:"Prawns, calamari, white sauce, spring onions, garlic. A coastal favorite.",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1593504049359-74330189a345?w=600&h=600&fit=crop"],sizes:["Medium","Large"],badge:""},
+  {id:7,name:"Signature Special",cat:"Specials",price:549,desc:"Chef's secret recipe with premium toppings — limited daily! Ask your server for today's blend.",img:"https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600&h=600&fit=crop"],sizes:["Medium","Large"],badge:"Limited"}
+];
+let cart=[], currentProduct=null;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='home') renderHomeGrid();
+  if(name==='shop') renderShopGrid();
+  if(name==='cart') renderCart();
+  if(name==='checkout') renderCheckout();
+}
+function openProduct(id){ currentProduct=pizzas[id]; renderProduct(currentProduct); showPage('product'); }
+
+function pizzaCardHtml(p){
+  return `<div class="pizza-card" onclick="openProduct(${p.id})">
+    <div class="pizza-card-img">${p.badge?`<div class="pizza-badge">${p.badge}</div>`:''}<img src="${p.img}" alt="${p.name}"></div>
+    <div class="pizza-card-body">
+      <h3>${p.name}</h3><p>${p.desc.substring(0,60)}...</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="pizza-price">₹${p.price}</span><button class="btn-add">View</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderHomeGrid(){ document.getElementById('homeGrid').innerHTML=pizzas.slice(0,4).map(pizzaCardHtml).join(''); }
+function renderShopGrid(){ document.getElementById('shopGrid').innerHTML=pizzas.map(pizzaCardHtml).join(''); }
+
+function renderProduct(p){
+  const thumbs=p.imgs.map((img,i)=>`<div class="thumb ${i===0?'active':''}" onclick="changeImg(${i})"><img src="${img}" alt="${p.name}"></div>`).join('');
+  const sizes=p.sizes.map((sz,i)=>`<div class="size-chip ${i===0?'active':''}" onclick="selSize(this)">${sz}</div>`).join('');
+  document.getElementById('productGrid').innerHTML=`
+    <div>
+      <div class="main-img-wrap"><img src="${p.imgs[0]}" alt="${p.name}" id="mainImgEl"></div>
+      <div class="thumb-strip">${thumbs}</div>
+    </div>
+    <div>
+      <div class="p-cat-tag">${p.cat}</div>
+      <h1 class="p-name">${p.name}</h1>
+      <div class="p-rating"><span style="color:var(--red);">★★★★★</span><span style="font-size:0.82rem;color:#888;">(94 reviews)</span></div>
+      <div class="p-price">₹${p.price}</div>
+      <p class="p-desc">${p.desc}</p>
+      <div class="opt-label">Size</div>
+      <div class="size-row">${sizes}</div>
+      <div class="qty-row">
+        <div class="opt-label" style="margin-bottom:0;">Qty</div>
+        <button class="qty-btn" onclick="changeQty(-1)">−</button><span class="qty-num" id="qtyNum">1</span><button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart()">Add to Cart</button>
+      <div class="guarantee-row">
+        <div class="guarantee-item">✓ 30-Min Delivery</div>
+        <div class="guarantee-item">✓ Fresh Daily</div>
+        <div class="guarantee-item">✓ Easy Refunds</div>
+      </div>
+    </div>`;
+  window._prodQty=1;
+}
+window.changeImg=function(i){ document.getElementById('mainImgEl').src=currentProduct.imgs[i]; document.querySelectorAll('.thumb').forEach((t,idx)=>t.classList.toggle('active',idx===i)); };
+window.selSize=function(el){ document.querySelectorAll('.size-chip').forEach(s=>s.classList.remove('active')); el.classList.add('active'); };
+window.changeQty=function(d){ window._prodQty=Math.max(1,(window._prodQty||1)+d); document.getElementById('qtyNum').textContent=window._prodQty; };
+window.addToCart=function(){
+  const qty=window._prodQty||1;
+  const ex=cart.find(i=>i.id===currentProduct.id);
+  if(ex){ex.qty+=qty;} else {cart.push({...currentProduct,qty});}
+  updateCartCount(); showToast(`${currentProduct.name} added to cart!`);
+};
+function updateCartCount(){ document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0); }
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(cart.length===0){ el.innerHTML=`<div class="cart-empty"><h3>Your cart is empty</h3><p>Browse our menu and order something delicious.</p><button class="btn-order" style="display:inline-block;background:var(--red);color:#fff;" onclick="showPage('shop')">Order Now</button></div>`; return; }
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  el.innerHTML=`<div class="cart-layout">
+    <div>${cart.map((item,idx)=>`
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+        <div><div class="cart-item-name">${item.name}</div><div class="cart-item-sub">${item.cat}</div>
+        <div class="cart-qty"><button onclick="cartQty(${idx},-1)">−</button><span>${item.qty}</span><button onclick="cartQty(${idx},1)">+</button></div></div>
+        <div style="text-align:right;"><div class="cart-item-price">₹${(item.price*item.qty)}</div>
+        <button class="remove-btn" onclick="removeFromCart(${idx})">✕</button></div>
+      </div>`).join('')}</div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span>₹${subtotal}</span></div>
+      <div class="summary-row"><span>Delivery</span><span>Free</span></div>
+      <div class="summary-row total"><span>Total</span><span>₹${subtotal}</span></div>
+      <button class="btn-checkout" onclick="showPage('checkout')">Checkout →</button>
+    </div></div>`;
+}
+window.cartQty=function(idx,d){ cart[idx].qty=Math.max(1,cart[idx].qty+d); updateCartCount(); renderCart(); };
+window.removeFromCart=function(idx){ cart.splice(idx,1); updateCartCount(); renderCart(); };
+function renderCheckout(){
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  document.getElementById('checkoutItems').innerHTML=cart.map(item=>`
+    <div class="checkout-item"><div class="checkout-item-img"><img src="${item.img}" alt="${item.name}"></div>
+    <div><div class="checkout-item-name">${item.name}</div><div class="checkout-item-sub">Qty: ${item.qty}</div></div>
+    <div class="checkout-item-price">₹${(item.price*item.qty)}</div></div>`).join('');
+  document.getElementById('checkoutSubtotal').textContent='₹'+subtotal;
+  document.getElementById('checkoutTotal').textContent='₹'+subtotal;
+}
+window.placeOrder=function(){
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const orderId='TT-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('orderId').textContent='Order #'+orderId;
+  document.getElementById('confirmTotal').textContent='₹'+subtotal;
+  document.getElementById('confirmItems').innerHTML=cart.map(item=>`<div class="confirm-row"><span>${item.name} × ${item.qty}</span><span>₹${(item.price*item.qty)}</span></div>`).join('');
+  showPage('confirm');
+};
+window.formatCard=function(el){ let v=el.value.replace(/\D/g,'').substring(0,16); el.value=v.replace(/(.{4})/g,'$1 ').trim(); };
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+document.addEventListener('click', function(e){
+  if(e.target.classList.contains('cat-chip')){
+    document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+
+renderHomeGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Toratig – Walk Different</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0A0A;--off:#F5F5F0;--accent:#FF4D1C;--mid:#888;--border:rgba(0,0,0,0.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--off);color:var(--ink);overflow-x:hidden;}
+.page{display:none;} .page.active{display:block;}
+.container{max-width:1200px;margin:0 auto;padding:0 32px;}
+nav{background:var(--ink);padding:0;position:sticky;top:0;z-index:200;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--off);letter-spacing:4px;cursor:pointer;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{color:rgba(245,245,240,.6);text-decoration:none;font-size:0.82rem;letter-spacing:1px;cursor:pointer;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--off);}
+.cart-btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;font-weight:700;font-size:0.8rem;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .25s;}
+.cart-btn:hover{background:var(--off);color:var(--ink);}
+.cart-count{background:#fff;color:var(--accent);border-radius:50%;width:18px;height:18px;font-size:0.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.hero{background:var(--ink);min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;width:100%;}
+.hero-num{position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(16rem,24vw,26rem);color:rgba(255,255,255,0.03);line-height:1;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,11vw,9rem);color:var(--off);line-height:0.92;letter-spacing:2px;}
+.hero h1 .red{color:var(--accent);}
+.hero-sub{color:rgba(245,245,240,.5);font-size:0.95rem;font-weight:300;max-width:400px;line-height:1.8;margin:24px 0 36px;}
+.btn-hero{background:var(--accent);color:#fff;border:none;padding:16px 38px;font-weight:700;font-size:0.88rem;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .3s;}
+.btn-hero:hover{background:var(--off);color:var(--ink);}
+.btn-ghost{background:transparent;color:var(--off);border:1px solid rgba(245,245,240,.3);padding:16px 38px;font-weight:500;font-size:0.88rem;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--off);background:var(--off);color:var(--ink);}
+.hero-img{width:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.5);animation:heroFloat 4s ease-in-out infinite;}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-14px) rotate(0deg);}}
+.marquee-band{background:var(--accent);padding:12px 0;overflow:hidden;}
+.marquee-inner{display:flex;gap:40px;white-space:nowrap;animation:marquee 18s linear infinite;}
+.marquee-inner span{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:#fff;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.products-section{padding:80px 0;}
+.sec-label{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;}
+.sec-h{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:2px;margin-bottom:44px;}
+.shoe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.shoe-card{background:#fff;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer;}
+.shoe-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.1);}
+.shoe-card-img{height:220px;background:var(--ink);position:relative;overflow:hidden;}
+.shoe-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.shoe-card:hover .shoe-card-img img{transform:scale(1.06);}
+.shoe-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:1px;padding:4px 10px;text-transform:uppercase;z-index:2;}
+.shoe-card-body{padding:18px;}
+.shoe-cat{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:5px;}
+.shoe-card-body h3{font-weight:700;font-size:1.05rem;margin-bottom:8px;}
+.shoe-price{font-weight:700;font-size:1.1rem;color:var(--ink);}
+.color-dots{display:flex;gap:5px;margin:8px 0 12px;}
+.cdot{width:14px;height:14px;border-radius:50%;}
+.btn-shoe{background:var(--ink);color:#fff;border:none;padding:9px 0;width:100%;font-weight:700;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.btn-shoe:hover{background:var(--accent);}
+.feature-section{background:var(--ink);padding:80px 0;}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.feature-card{padding:32px 24px;border:1px solid rgba(245,245,240,.06);transition:border-color .3s;}
+.feature-card:hover{border-color:var(--accent);}
+.feat-icon{font-size:2rem;margin-bottom:16px;}
+.feature-card h3{font-weight:700;font-size:0.95rem;color:var(--off);margin-bottom:8px;}
+.feature-card p{font-size:0.82rem;color:rgba(245,245,240,.5);line-height:1.7;}
+
+/* PRODUCT LIST PAGE */
+.list-hero{background:var(--ink);padding:50px 0 40px;}
+.list-hero .sec-label{display:inline-block;}
+.list-hero h1{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--off);letter-spacing:2px;}
+
+/* PRODUCT DETAIL */
+.product-detail{padding:60px 0;}
+.back-btn{background:none;border:none;color:var(--mid);font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:36px;font-weight:600;transition:color .2s;}
+.back-btn:hover{color:var(--ink);}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;}
+.main-img-wrap{background:#fff;border:1px solid var(--border);}
+.main-img-wrap img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+.thumb-strip{display:flex;gap:10px;margin-top:12px;}
+.thumb{width:76px;height:76px;border:2px solid transparent;cursor:pointer;overflow:hidden;background:#eee;transition:border-color .2s;}
+.thumb img{width:100%;height:100%;object-fit:cover;}
+.thumb.active,.thumb:hover{border-color:var(--accent);}
+.p-cat-tag{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;}
+.p-name{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:1px;margin:8px 0;}
+.p-rating{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.p-price{font-size:1.8rem;font-weight:800;margin-bottom:20px;}
+.p-desc{font-size:0.92rem;color:#555;line-height:1.8;margin-bottom:26px;border-top:1px solid var(--border);padding-top:18px;}
+.opt-label{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:12px;}
+.size-row{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.size-chip{width:48px;height:48px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all .2s;}
+.size-chip:hover,.size-chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.color-row{display:flex;gap:10px;margin-bottom:24px;}
+.color-sw{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;}
+.color-sw:hover,.color-sw.active{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink);}
+.qty-row{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.qty-btn{width:36px;height:36px;border:1.5px solid var(--border);background:none;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{background:var(--ink);color:#fff;}
+.qty-num{font-weight:700;min-width:24px;text-align:center;}
+.btn-add-cart{width:100%;background:var(--ink);color:#fff;border:none;padding:18px;font-weight:800;font-size:0.92rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-bottom:12px;transition:all .3s;}
+.btn-add-cart:hover{background:var(--accent);}
+.guarantee-row{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap;}
+.guarantee-item{display:flex;align-items:center;gap:8px;font-size:0.78rem;color:#888;}
+
+/* CART */
+.cart-page{padding:60px 0;}
+.cart-page h1{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:1px;margin-bottom:36px;}
+.cart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start;}
+.cart-item{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--border);background:#fff;}
+.cart-item-img{width:90px;height:90px;background:#eee;overflow:hidden;}
+.cart-item-img img{width:100%;height:100%;object-fit:cover;}
+.cart-item-name{font-weight:700;font-size:1rem;margin-bottom:4px;}
+.cart-item-sub{font-size:0.78rem;color:#888;margin-bottom:8px;}
+.cart-qty{display:flex;align-items:center;gap:8px;}
+.cart-qty button{width:26px;height:26px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:0.85rem;}
+.cart-item-price{font-weight:700;}
+.remove-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:1.1rem;}
+.remove-btn:hover{color:#e74c3c;}
+.cart-summary{background:#fff;border:1px solid var(--border);padding:26px;}
+.cart-summary h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;margin-bottom:20px;}
+.summary-row{display:flex;justify-content:space-between;font-size:0.88rem;color:#555;margin-bottom:10px;}
+.summary-row.total{font-size:1.1rem;font-weight:800;border-top:1px solid var(--border);padding-top:12px;margin-top:8px;}
+.btn-checkout{width:100%;background:var(--ink);color:#fff;border:none;padding:16px;font-weight:800;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:18px;}
+.btn-checkout:hover{background:var(--accent);}
+.cart-empty{text-align:center;padding:70px 0;}
+.cart-empty h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;margin-bottom:14px;}
+.cart-empty p{color:#888;margin-bottom:26px;}
+
+/* CHECKOUT */
+.checkout-page{padding:60px 0;}
+.checkout-page h1{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:1px;margin-bottom:30px;}
+.checkout-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start;}
+.form-section{margin-bottom:28px;background:#fff;padding:20px;border:1px solid var(--border);}
+.form-section h3{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:16px;color:var(--accent);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;}
+.form-group input,.form-group select{border:1px solid var(--border);padding:11px 12px;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;}
+.form-group input:focus{border-color:var(--accent);}
+.btn-place{width:100%;background:var(--accent);color:#fff;border:none;padding:18px;font-weight:800;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:16px;}
+.btn-place:hover{background:var(--ink);}
+.order-box{background:#fff;border:1px solid var(--border);padding:24px;}
+.order-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:1px;margin-bottom:18px;}
+.checkout-item{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.checkout-item-img{width:56px;height:56px;background:#eee;flex-shrink:0;overflow:hidden;}
+.checkout-item-img img{width:100%;height:100%;object-fit:cover;}
+.checkout-item-name{font-size:0.85rem;font-weight:700;}
+.checkout-item-sub{font-size:0.75rem;color:#888;}
+.checkout-item-price{margin-left:auto;font-weight:700;font-size:0.85rem;}
+
+/* CONFIRM */
+.confirm-page{padding:90px 0;text-align:center;}
+.confirm-icon{width:78px;height:78px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 26px;font-size:2.2rem;color:#fff;}
+.confirm-page h1{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:1px;margin-bottom:14px;}
+.confirm-page p{color:#555;max-width:460px;margin:0 auto 14px;line-height:1.7;}
+.order-id{font-family:monospace;background:#fff;border:1px solid var(--border);padding:10px 22px;display:inline-block;margin-bottom:30px;}
+.confirm-details{background:#fff;border:1px solid var(--border);max-width:480px;margin:0 auto 36px;padding:24px;text-align:left;}
+.confirm-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:8px 0;border-bottom:1px solid var(--border);}
+.confirm-row:last-child{border-bottom:none;font-weight:800;}
+
+footer{background:#000;color:rgba(245,245,240,.5);padding:50px 0 28px;font-size:0.85rem;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:30px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:3px;color:#fff;margin-bottom:10px;}
+.footer-col h4{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:14px;}
+.flink{color:rgba(245,245,240,.55);text-decoration:none;display:block;margin-bottom:8px;font-size:0.82rem;cursor:pointer;transition:color .2s;}
+.flink:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:0.75rem;opacity:.4;}
+
+.toast{position:fixed;bottom:30px;right:30px;background:var(--ink);color:#fff;padding:14px 24px;font-size:0.88rem;font-weight:600;z-index:9999;opacity:0;transform:translateY(20px);transition:all .3s;border-left:3px solid var(--accent);}
+.toast.show{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .hero-grid,.product-grid,.cart-layout,.checkout-layout,.footer-grid{grid-template-columns:1fr;}
+  .shoe-grid{grid-template-columns:repeat(2,1fr);}
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  nav .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .container{padding:0 18px;}
+  .nav-inner{padding:0 18px;}
+  .logo{font-size:1.4rem;}
+  .hero{min-height:auto; padding:50px 0 40px;}
+  .hero h1{font-size:3rem;}
+  .hero-sub{font-size:0.88rem;}
+  .hero-grid div[style*="display:flex"]{flex-direction:column;}
+  .btn-hero,.btn-ghost{padding:13px 24px; font-size:0.82rem; width:100%; text-align:center;}
+  .sec-h{font-size:1.7rem;}
+  .shoe-grid,.feature-grid{grid-template-columns:1fr;}
+  .product-grid{gap:26px;}
+  .p-name{font-size:1.9rem;}
+  .size-row{flex-wrap:wrap;}
+  .cart-item{grid-template-columns:64px 1fr auto; gap:10px;}
+  .cart-item-img{width:64px; height:64px;}
+  .form-grid{grid-template-columns:1fr;}
+  .checkout-layout{gap:24px;}
+  .footer-grid{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">TORATIG</div>
+    <div class="nav-links">
+      <a onclick="showPage('shop')">Shop</a>
+      <a onclick="showPage('about')">About</a>
+    </div>
+    <button class="cart-btn" onclick="showPage('cart')">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div style="position:relative;z-index:2;">
+        <h1>WALK<br><span class="red">DIFFER</span><br>ENT.</h1>
+        <p class="hero-sub">Toratig makes shoes for people who move with purpose. Every pair is built for the ground beneath your feet — wherever that takes you.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <button class="btn-hero" onclick="showPage('shop')">Shop Now</button>
+          <button class="btn-ghost" onclick="showPage('about')">Our Story</button>
+        </div>
+      </div>
+      <div>
+        <img class="hero-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=500&fit=crop" alt="Toratig sneaker">
+      </div>
+    </div>
+  </section>
+  <div class="marquee-band">
+    <div class="marquee-inner">
+      <span>TORATIG &bull;</span><span>WALK DIFFERENT &bull;</span><span>MADE FOR MOVEMENT &bull;</span><span>BOLD STEPS &bull;</span>
+      <span>TORATIG &bull;</span><span>WALK DIFFERENT &bull;</span><span>MADE FOR MOVEMENT &bull;</span><span>BOLD STEPS &bull;</span>
+    </div>
+  </div>
+  <section class="products-section">
+    <div class="container">
+      <div class="sec-label">New Arrivals</div>
+      <div class="sec-h">FRESH DROPS</div>
+      <div class="shoe-grid" id="homeShoeGrid"></div>
+    </div>
+  </section>
+  <section class="feature-section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:46px;">
+        <div class="sec-label" style="justify-content:center;">Built Different</div>
+        <div class="sec-h" style="color:var(--off);">WHY TORATIG</div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feat-icon">⚡</div><h3>Lightweight Build</h3><p>Every gram is considered. Toratig shoes average 40% lighter than market alternatives.</p></div>
+        <div class="feature-card"><div class="feat-icon">🧱</div><h3>Durable Materials</h3><p>Reinforced mesh, recycled rubber soles, water-resistant uppers that last years.</p></div>
+        <div class="feature-card"><div class="feat-icon">🌱</div><h3>Sustainable Made</h3><p>30% recycled materials in every pair. Packaging is 100% plastic-free.</p></div>
+        <div class="feature-card"><div class="feat-icon">🤝</div><h3>30-Day Returns</h3><p>Doesn't fit right? We'll swap or refund — no questions, no hassle.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-shop">
+  <div class="list-hero"><div class="container"><div class="sec-label">All Products</div><h1>Shop the Collection</h1></div></div>
+  <section class="products-section"><div class="container"><div class="shoe-grid" id="shopGrid"></div></div></section>
+</div>
+
+<div class="page" id="page-product">
+  <section class="product-detail">
+    <div class="container">
+      <button class="back-btn" onclick="showPage('shop')">← Back to Shop</button>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-cart">
+  <section class="cart-page"><div class="container"><h1>Your Cart</h1><div id="cartContent"></div></div></section>
+</div>
+
+<div class="page" id="page-checkout">
+  <section class="checkout-page">
+    <div class="container">
+      <h1>Checkout</h1>
+      <div class="checkout-layout">
+        <div>
+          <div class="form-section">
+            <h3>Contact</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Sanskriti"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Kulshreshtha"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <h3>Shipping</h3>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1"><label>Address</label><input type="text" placeholder="Flat / Street"></div>
+              <div class="form-group"><label>City</label><input type="text" placeholder="Gurgaon"></div>
+              <div class="form-group"><label>PIN</label><input type="text" placeholder="122001"></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <h3>Payment</h3>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+              <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="•••" maxlength="3"></div>
+            </div>
+          </div>
+          <button class="btn-place" onclick="placeOrder()">Place Order →</button>
+        </div>
+        <div class="order-box">
+          <h3>Order Summary</h3>
+          <div id="checkoutItems"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₹0</span></div>
+          <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+          <div class="summary-row total"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-confirm">
+  <section class="confirm-page">
+    <div class="container">
+      <div class="confirm-icon">✓</div>
+      <h1>Order Confirmed!</h1>
+      <p>Thanks for shopping with Toratig. Your shoes are getting packed and will be on their way soon.</p>
+      <div class="order-id" id="orderId">Order #TRG-00000</div>
+      <div class="confirm-details">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;margin-bottom:14px;">Order Summary</h3>
+        <div id="confirmItems"></div>
+        <div class="confirm-row"><span>Estimated Delivery</span><span>4–6 Business Days</span></div>
+        <div class="confirm-row"><span>Total Paid</span><span id="confirmTotal">₹0</span></div>
+      </div>
+      <button class="btn-hero" style="display:inline-block;" onclick="showPage('home');cart=[];updateCartCount();">Continue Shopping</button>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-about">
+  <div style="background:var(--ink);padding:60px 0;">
+    <div class="container"><div class="sec-label">Our Story</div><h1 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--off);letter-spacing:2px;">MADE FOR MOVEMENT</h1></div>
+  </div>
+  <div style="padding:70px 0;">
+    <div class="container" style="max-width:760px;">
+      <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=760&h=340&fit=crop" alt="Shoe factory" style="width:100%;height:300px;object-fit:cover;margin-bottom:36px;">
+      <p style="font-size:1rem;line-height:1.9;color:#555;margin-bottom:24px;">Toratig started with a simple frustration: most shoes look great in photos but fall apart after a few months of real use. We set out to build shoes that could keep up with actual movement — running for the bus, walking the dog, standing all day at work.</p>
+      <p style="font-size:1rem;line-height:1.9;color:#555;margin-bottom:36px;">Every pair goes through stress testing for flex, grip, and durability before it ships. We use 30% recycled materials without compromising on comfort, because sustainable shouldn't mean sacrificing quality.</p>
+      <button class="btn-hero" onclick="showPage('shop')">Shop the Collection</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">TORATIG</div><p style="opacity:.5;font-size:0.83rem;">Made for movement. Worn with purpose.</p></div>
+      <div><h4>Shop</h4><span class="flink" onclick="showPage('shop')">All Shoes</span><span class="flink" onclick="showPage('cart')">Cart</span></div>
+      <div><h4>Company</h4><span class="flink" onclick="showPage('about')">Our Story</span><span class="flink">Contact</span></div>
+    </div>
+    <div class="footer-bottom">© 2026 Toratig. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const shoes = [
+  {id:0,name:"Toratig Volt",cat:"Running",price:4999,desc:"Lightweight running shoe with breathable mesh upper and responsive cushioned sole. Built for everyday miles.",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&h=600&fit=crop"],colors:["#FF4D1C","#0A0A0A","#ffffff"],sizes:["6","7","8","9","10"],badge:"New"},
+  {id:1,name:"Toratig Grit",cat:"Casual",price:3799,desc:"Everyday casual sneaker with suede panels and cushioned footbed. Comfortable from morning to night.",img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&h=600&fit=crop"],colors:["#8B6914","#5a4a3a"],sizes:["6","7","8","9","10","11"],badge:"Bestseller"},
+  {id:2,name:"Toratig Slate",cat:"Formal",price:5499,desc:"Sleek formal leather shoe with a minimalist design. Perfect for the office or special occasions.",img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=600&fit=crop"],colors:["#2c2c2c","#8c8c8c"],sizes:["7","8","9","10","11"],badge:""},
+  {id:3,name:"Toratig X01",cat:"Limited Edition",price:7999,desc:"Limited edition high-performance sneaker. Premium materials, statement design, only 500 pairs made.",img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop"],colors:["#FF4D1C","#ffffff"],sizes:["6","7","8","9","10"],badge:"Limited"},
+  {id:4,name:"Toratig Trail",cat:"Hiking",price:5999,desc:"Rugged trail shoe with deep-lug outsole for grip on any terrain. Water-resistant upper.",img:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop"],colors:["#3a3a3a","#5C4A3A"],sizes:["7","8","9","10","11"],badge:""},
+  {id:5,name:"Toratig Pulse",cat:"Running",price:4499,desc:"Daily trainer with foam midsole for soft landings and energetic toe-off. Built for consistency.",img:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop"],colors:["#0A0A0A","#FF4D1C"],sizes:["6","7","8","9","10"],badge:""},
+  {id:6,name:"Toratig Glide",cat:"Casual",price:3999,desc:"Slip-on casual sneaker with knit upper for all-day breathability and comfort.",img:"https://images.unsplash.com/photo-1465453869711-7e174808ace9?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1465453869711-7e174808ace9?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=600&fit=crop"],colors:["#888888","#0A0A0A"],sizes:["6","7","8","9"],badge:""},
+  {id:7,name:"Toratig Apex",cat:"Formal",price:6299,desc:"Premium leather oxford with hand-finished detailing. Built for boardrooms and beyond.",img:"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&h=600&fit=crop",imgs:["https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&h=600&fit=crop","https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&h=600&fit=crop"],colors:["#2c2c2c"],sizes:["8","9","10","11"],badge:"New"}
+];
+let cart = [], currentProduct = null;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='home') renderHomeGrid();
+  if(name==='shop') renderShopGrid();
+  if(name==='cart') renderCart();
+  if(name==='checkout') renderCheckout();
+}
+function openProduct(id){ currentProduct = shoes[id]; renderProduct(currentProduct); showPage('product'); }
+
+function shoeCardHtml(s){
+  return `<div class="shoe-card" onclick="openProduct(${s.id})">
+    <div class="shoe-card-img">${s.badge?`<div class="shoe-badge">${s.badge}</div>`:''}<img src="${s.img}" alt="${s.name}"></div>
+    <div class="shoe-card-body">
+      <div class="shoe-cat">${s.cat}</div><h3>${s.name}</h3>
+      <div class="color-dots">${s.colors.map(c=>`<div class="cdot" style="background:${c};${c==='#ffffff'?'border:1px solid #ddd':''}"></div>`).join('')}</div>
+      <div class="watch-price-row" style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="shoe-price">₹${s.price.toLocaleString('en-IN')}</span>
+        <button class="btn-shoe" style="width:auto;padding:8px 14px;">View</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderHomeGrid(){ document.getElementById('homeShoeGrid').innerHTML = shoes.slice(0,4).map(shoeCardHtml).join(''); }
+function renderShopGrid(){ document.getElementById('shopGrid').innerHTML = shoes.map(shoeCardHtml).join(''); }
+
+function renderProduct(s){
+  const thumbs = s.imgs.map((img,i)=>`<div class="thumb ${i===0?'active':''}" onclick="changeImg(${i})"><img src="${img}" alt="${s.name}"></div>`).join('');
+  const colorSw = s.colors.map((c,i)=>`<div class="color-sw ${i===0?'active':''}" style="background:${c};${c==='#ffffff'?'border:1px solid #ddd':''}" onclick="selColor(this)"></div>`).join('');
+  const sizes = s.sizes.map((sz,i)=>`<div class="size-chip ${i===0?'active':''}" onclick="selSize(this)">${sz}</div>`).join('');
+  document.getElementById('productGrid').innerHTML = `
+    <div>
+      <div class="main-img-wrap"><img src="${s.imgs[0]}" alt="${s.name}" id="mainImgEl"></div>
+      <div class="thumb-strip">${thumbs}</div>
+    </div>
+    <div>
+      <div class="p-cat-tag">${s.cat}</div>
+      <h1 class="p-name">${s.name}</h1>
+      <div class="p-rating"><span style="color:var(--accent);">★★★★★</span><span style="font-size:0.82rem;color:#888;">(132 reviews)</span></div>
+      <div class="p-price">₹${s.price.toLocaleString('en-IN')}</div>
+      <p class="p-desc">${s.desc}</p>
+      <div class="opt-label">Color</div>
+      <div class="color-row">${colorSw}</div>
+      <div class="opt-label">Size (UK)</div>
+      <div class="size-row">${sizes}</div>
+      <div class="qty-row">
+        <div class="opt-label" style="margin-bottom:0;">Qty</div>
+        <button class="qty-btn" onclick="changeQty(-1)">−</button><span class="qty-num" id="qtyNum">1</span><button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart()">Add to Cart</button>
+      <div class="guarantee-row">
+        <div class="guarantee-item">✓ Free Shipping</div>
+        <div class="guarantee-item">✓ 30-Day Returns</div>
+        <div class="guarantee-item">✓ 1-Year Warranty</div>
+      </div>
+    </div>`;
+  window._prodQty=1;
+}
+window.changeImg=function(i){ document.getElementById('mainImgEl').src=currentProduct.imgs[i]; document.querySelectorAll('.thumb').forEach((t,idx)=>t.classList.toggle('active',idx===i)); };
+window.selColor=function(el){ document.querySelectorAll('.color-sw').forEach(s=>s.classList.remove('active')); el.classList.add('active'); };
+window.selSize=function(el){ document.querySelectorAll('.size-chip').forEach(s=>s.classList.remove('active')); el.classList.add('active'); };
+window.changeQty=function(d){ window._prodQty=Math.max(1,(window._prodQty||1)+d); document.getElementById('qtyNum').textContent=window._prodQty; };
+window.addToCart=function(){
+  const qty=window._prodQty||1;
+  const ex=cart.find(i=>i.id===currentProduct.id);
+  if(ex){ex.qty+=qty;} else {cart.push({...currentProduct,qty});}
+  updateCartCount(); showToast(`${currentProduct.name} added to cart!`);
+};
+function updateCartCount(){ document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0); }
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(cart.length===0){ el.innerHTML=`<div class="cart-empty"><h3>Your cart is empty</h3><p>Browse our shoe collection and find your fit.</p><button class="btn-hero" style="display:inline-block;" onclick="showPage('shop')">Shop Now</button></div>`; return; }
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  el.innerHTML=`<div class="cart-layout">
+    <div>${cart.map((item,idx)=>`
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+        <div><div class="cart-item-name">${item.name}</div><div class="cart-item-sub">${item.cat}</div>
+        <div class="cart-qty"><button onclick="cartQty(${idx},-1)">−</button><span>${item.qty}</span><button onclick="cartQty(${idx},1)">+</button></div></div>
+        <div style="text-align:right;"><div class="cart-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+        <button class="remove-btn" onclick="removeFromCart(${idx})">✕</button></div>
+      </div>`).join('')}</div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+      <div class="summary-row total"><span>Total</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+      <button class="btn-checkout" onclick="showPage('checkout')">Checkout →</button>
+    </div></div>`;
+}
+window.cartQty=function(idx,d){ cart[idx].qty=Math.max(1,cart[idx].qty+d); updateCartCount(); renderCart(); };
+window.removeFromCart=function(idx){ cart.splice(idx,1); updateCartCount(); renderCart(); };
+function renderCheckout(){
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  document.getElementById('checkoutItems').innerHTML=cart.map(item=>`
+    <div class="checkout-item"><div class="checkout-item-img"><img src="${item.img}" alt="${item.name}"></div>
+    <div><div class="checkout-item-name">${item.name}</div><div class="checkout-item-sub">Qty: ${item.qty}</div></div>
+    <div class="checkout-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div></div>`).join('');
+  document.getElementById('checkoutSubtotal').textContent='₹'+subtotal.toLocaleString('en-IN');
+  document.getElementById('checkoutTotal').textContent='₹'+subtotal.toLocaleString('en-IN');
+}
+window.placeOrder=function(){
+  const subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const orderId='TRG-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('orderId').textContent='Order #'+orderId;
+  document.getElementById('confirmTotal').textContent='₹'+subtotal.toLocaleString('en-IN');
+  document.getElementById('confirmItems').innerHTML=cart.map(item=>`<div class="confirm-row"><span>${item.name} × ${item.qty}</span><span>₹${(item.price*item.qty).toLocaleString('en-IN')}</span></div>`).join('');
+  showPage('confirm');
+};
+window.formatCard=function(el){ let v=el.value.replace(/\D/g,'').substring(0,16); el.value=v.replace(/(.{4})/g,'$1 ').trim(); };
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+renderHomeGrid();
+</script>
+</body>
+</html>
